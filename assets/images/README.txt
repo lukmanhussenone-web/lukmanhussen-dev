@@ -1,0 +1,1 @@
+Profile photo slot: save your portrait as profile.jpg in this folder. The About section loads it from assets/images/profile.jpg and uses a designed initials placeholder automatically until a valid image is present.

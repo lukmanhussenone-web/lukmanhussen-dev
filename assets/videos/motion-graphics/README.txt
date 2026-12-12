@@ -1,0 +1,1 @@
+Add your MP4 or WebM reel files to this folder. On the matching .reel-card in index.php, set data-mp4="assets/videos/motion-graphics/reel.mp4" and/or data-webm="assets/videos/motion-graphics/reel.webm". Set data-poster to an image path for a custom preview still. The lightbox and fullscreen controls are already wired to these attributes.
