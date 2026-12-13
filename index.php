@@ -39,7 +39,6 @@ require __DIR__ . '/includes/header.php';
     <div class="hero-meta"><span class="availability-badge"><i class="availability-dot"></i> OPEN TO PROJECT ENQUIRIES</span></div>
     <div class="hero-layout">
       <div class="hero-type reveal">
-        <p class="hero-kicker">WEB &nbsp; / &nbsp; MOTION &nbsp; / &nbsp; DIGITAL</p>
         <h1 id="hero-title"><span class="hero-white">I'm Lukman Hussen,</span><span class="hero-blue">Creative Developer</span><span class="hero-purple">&amp; Digital Designer.</span></h1>
         <p class="hero-statement">I design, develop and bring thoughtful digital experiences to life through code, creativity, and motion.</p>
         <div class="hero-links"><a class="pill-link pill-primary magnetic" href="#work">Explore selected work <span>↘</span></a><a class="pill-link pill-outline magnetic" href="#contact">Get in touch <span>↗</span></a></div>

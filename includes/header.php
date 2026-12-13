@@ -9,7 +9,7 @@
   <meta property="og:title" content="Lukman Hussen — Creative Developer">
   <meta property="og:description" content="I design, develop and bring digital experiences to life.">
   <meta property="og:type" content="website">
-  <title>Lukman Hussen® — Creative Developer / Web · Motion · Digital</title>
+  <title>Lukman Hussen® — Creative Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
