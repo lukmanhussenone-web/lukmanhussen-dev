@@ -20,14 +20,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form_action'] ?? '') === '
   elseif ($website !== '') $formStatus = 'success';
   elseif ($name === '' || strlen($name) > 100 || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 254 || $subject === '' || strlen($subject) > 150 || $message === '' || strlen($message) > 5000) $formStatus = 'error';
   else {
-    $to = getenv('CONTACT_EMAIL') ?: '';
-    if (filter_var($to, FILTER_VALIDATE_EMAIL)) {
-      $safeSubject = str_replace(["\r", "\n"], '', $subject);
-      $body = "From: {$name} <{$email}>\n\n{$message}";
-      $sent = mail($to, 'Portfolio enquiry: ' . $safeSubject, $body, ['From' => $to, 'Reply-To' => $email]);
-      $formStatus = $sent ? 'success' : 'error';
-    } else $formStatus = 'unconfigured';
+
+
+    $mailConfig = require __DIR__ . '/config/mail.php';
+
+    require __DIR__ . '/vendor/autoload.php';
+
+    $mail = new PHPMailer\PHPMailer\PHPMailer(true);
+
+    try {
+      $mail->isSMTP();
+      $mail->Host = $mailConfig['host'];
+      $mail->SMTPAuth = true;
+      $mail->Username = $mailConfig['username'];
+      $mail->Password = $mailConfig['password'];
+      $mail->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
+      $mail->Port = $mailConfig['port'];
+
+      $mail->setFrom($mailConfig['username'], 'Portfolio Contact');
+      $mail->addAddress($mailConfig['recipient']);
+      $mail->addReplyTo($email, $name);
+
+      $mail->Subject = 'Portfolio enquiry: ' . $subject;
+      $mail->Body = "Name: {$name}\nEmail: {$email}\n\nMessage:\n{$message}";
+
+      $mail->send();
+      $formStatus = 'success';
+    } catch (\Throwable $e) {
+      error_log('Contact form error: ' . $e->getMessage());
+      $formStatus = 'error';
+    }
   }
+
   $_SESSION['form_status'] = $formStatus;
   header('Location: #contact', true, 303);
   exit;
@@ -39,7 +63,7 @@ require __DIR__ . '/includes/header.php';
     <div class="hero-meta"><span class="availability-badge"><i class="availability-dot"></i> OPEN TO PROJECT ENQUIRIES</span></div>
     <div class="hero-layout">
       <div class="hero-type reveal">
-        <h1 id="hero-title"><span class="hero-white">I'm Lukman Hussen,</span><span class="hero-blue">Creative Developer</span><span class="hero-purple">&amp; Digital Designer.</span></h1>
+        <h1 id="hero-title"><span class="hero-white"> Hi I'm Lukman,</span><span class="hero-blue">Creative Developer</span><span class="hero-purple">&amp; Digital Designer.</span></h1>
         <p class="hero-statement">I design, develop and bring thoughtful digital experiences to life through code, creativity, and motion.</p>
         <div class="hero-links"><a class="pill-link pill-primary magnetic" href="#work">Explore selected work <span>↘</span></a><a class="pill-link pill-outline magnetic" href="#contact">Get in touch <span>↗</span></a></div>
       </div>
@@ -53,7 +77,7 @@ require __DIR__ . '/includes/header.php';
       <div class="about-photo-stage reveal">
         <div class="photo-backplate" aria-hidden="true"></div>
         <div class="photo-frame">
-          <div class="photo-placeholder" role="img" aria-label="Profile photo placeholder. Add your portrait at assets/images/profile.jpg."><span>LH</span><small>ADD YOUR PORTRAIT<br>assets/images/profile.jpg</small><i></i></div><img class="profile-photo" data-parallax-layer src="assets/images/profile.jpg" alt="Portrait of Lukman Hussen" loading="lazy" decoding="async">
+          <div class="photo-placeholder" role="img" aria-label="Profile photo placeholder. Add your portrait at assets/images/profile.jpg."><span>LA</span><i></i></div><img class="profile-photo" data-parallax-layer src="assets/images/profile.jpg" alt="Portrait of Lukman Hussen" loading="lazy" decoding="async">
         </div><span class="photo-index">FIG. 01 &nbsp; / &nbsp; LUKMAN HUSSEN</span>
         <div class="photo-note"><span>SYLHET</span><span>BANGLADESH</span><i>↗</i></div>
       </div>
@@ -69,37 +93,108 @@ require __DIR__ . '/includes/header.php';
 
   <section class="work-section" id="work">
     <div class="section-wrap">
-      <div class="section-marker reveal"><span>02</span><span>SELECTED WORK / AN OPEN INDEX</span><span class="marker-count">02 / CASE STUDIES</span></div>
+      <div class="section-marker reveal"><span>02</span><span>SELECTED WORK / AN OPEN INDEX</span><span class="marker-count">03 / PROJECTS</span></div>
       <div class="work-heading reveal">
-        <h2>Work in<br><span>progress<span class="lime-dot">.</span></span></h2>
-        <p>A curated exhibition for work built with care. New case studies will appear here as they’re ready to share.</p>
+        <h2>Worked <span></span> on<span class="lime-dot"></span></span></h2>
+        <p>A collection of digital experiences shaped by development, design, and creative thinking.</p>
       </div>
       <div class="exhibition">
+
+        <!-- PROJECT 01: ON THE WAY -->
         <article class="exhibit exhibit-feature reveal">
-          <div class="exhibit-art exhibit-art-one">
-            <div class="exhibit-ruling"></div><span class="art-edition">STUDY / A — 2026</span>
-            <div class="exhibit-shape shape-one"><i></i><b></b></div><span class="art-legend">01 — DIGITAL FORM</span><span class="art-cross">+</span>
+          <div class="exhibit-art exhibit-art-one project-thumbnail">
+            <img src="assets/images/projects/on-the-way.png" alt="ON THE WAY academic platform project screenshot" loading="lazy" decoding="async">
+            <span class="project-thumbnail-arrow" aria-hidden="true">↗</span>
           </div>
+
           <div class="exhibit-info">
-            <div class="exhibit-title"><span>01 / WEB DEVELOPMENT</span><span>CASE STUDY TO COME</span></div>
-            <h3>Project title<br>to be added<span class="lime-dot">.</span></h3>
-            <p>A real project description will go here. Add the purpose, your contribution, and what makes this work worth exploring.</p>
-            <div class="exhibit-tags"><span>HTML</span><span>CSS</span><span>JAVASCRIPT</span><span>YEAR — ADD</span></div>
-            <div class="exhibit-actions"><span>LIVE PREVIEW — ADD URL</span><span>SOURCE — ADD URL ↗</span></div>
+            <div class="exhibit-title">
+              <span>01 / WEB DEVELOPMENT</span>
+              <span>ONGOING PROJECT</span>
+            </div>
+
+            <h3>ON THE WAY<span class="lime-dot">.</span></h3>
+
+            <p>An academic management platform designed to help students organize their studies, manage learning activities, and stay connected with their academic community.</p>
+
+            <div class="exhibit-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JAVASCRIPT</span>
+              <span>PHP</span>
+              <span>MYSQL</span>
+            </div>
+
+            <div class="exhibit-actions">
+              <span>IN DEVELOPMENT</span>
+              <span>PERSONAL PROJECT ↗</span>
+            </div>
           </div>
         </article>
+
+        <!-- PROJECT 02: GADGETX -->
         <article class="exhibit exhibit-secondary reveal">
-          <div class="exhibit-art exhibit-art-two"><span class="art-edition">STUDY / B — 2026</span>
-            <div class="orbit-graphic"><i></i><i></i><i></i><b>LH</b></div><span class="art-legend">02 — INTERACTIVE SYSTEM</span>
+          <div class="exhibit-art exhibit-art-two project-thumbnail">
+            <img src="assets/images/projects/gadgetx.png" alt="GadgetX technology store and repair project screenshot" loading="lazy" decoding="async">
+            <span class="project-thumbnail-arrow" aria-hidden="true">↗</span>
           </div>
+
           <div class="exhibit-info">
-            <div class="exhibit-title"><span>02 / CREATIVE DEVELOPMENT</span><span>CASE STUDY TO COME</span></div>
-            <h3>Another title<br>to be added<span class="lime-dot">.</span></h3>
-            <p>Replace this placeholder with a real project, a short description, its stack, and links when you’re ready.</p>
-            <div class="exhibit-tags"><span>DESIGN</span><span>MOTION</span><span>CODE</span><span>YEAR — ADD</span></div>
-            <div class="exhibit-actions"><span>LIVE PREVIEW — ADD URL</span><span>SOURCE — ADD URL ↗</span></div>
+            <div class="exhibit-title">
+              <span>02 / WEB DEVELOPMENT</span>
+              <span>ONGOING PROJECT</span>
+            </div>
+
+            <h3>GadgetX<span class="lime-dot">.</span></h3>
+
+            <p>A technology retail and mobile repair platform designed to bring gadgets, accessories, and repair services together in one digital experience.</p>
+
+            <div class="exhibit-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JAVASCRIPT</span>
+              <span>PHP</span>
+              <span>MYSQL</span>
+            </div>
+
+            <div class="exhibit-actions">
+              <span>IN DEVELOPMENT</span>
+              <span>PERSONAL PROJECT ↗</span>
+            </div>
           </div>
         </article>
+
+        <!-- PROJECT 03: PERSONAL PORTFOLIO -->
+        <article class="exhibit exhibit-feature reveal">
+          <div class="exhibit-art exhibit-art-one project-thumbnail">
+            <img src="assets/images/projects/personal-portfolio.png" alt="Personal Portfolio website project screenshot" loading="lazy" decoding="async">
+            <span class="project-thumbnail-arrow" aria-hidden="true">↗</span>
+          </div>
+
+          <div class="exhibit-info">
+            <div class="exhibit-title">
+              <span>03 / CREATIVE DEVELOPMENT</span>
+              <span>LIVE PROJECT</span>
+            </div>
+
+            <h3>Personal Portfolio<span class="lime-dot">.</span></h3>
+
+            <p>A personal portfolio showcasing my work across web development, graphic design, and creative digital experiences.</p>
+
+            <div class="exhibit-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JAVASCRIPT</span>
+              <span>PHP</span>
+            </div>
+
+            <div class="exhibit-actions">
+              <a href="https://lukmanweb.great-site.net/" target="_blank" rel="noopener noreferrer">LIVE PREVIEW ↗</a>
+              <a href="https://github.com/lukmanhussenone-web" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+            </div>
+          </div>
+        </article>
+
       </div>
       <p class="exhibition-note"><span>↗</span> Each project is an invitation to look closer. Real work only; no invented clients, results, or credits.</p>
     </div>
@@ -112,12 +207,73 @@ require __DIR__ . '/includes/header.php';
         <h2>Let the idea<br><span>move.</span></h2>
         <p>A moving image studio for animation, identity, and visual experiments.<br>Previews can be connected as your work is ready to share.</p>
       </div>
-      <div class="motion-filters" role="group" aria-label="Filter motion work"><button class="filter-button active" type="button" data-filter="all">ALL WORK <span>03</span></button><button class="filter-button" type="button" data-filter="motion">MOTION GRAPHICS</button><button class="filter-button" type="button" data-filter="logo">LOGO ANIMATION</button><button class="filter-button" type="button" data-filter="promo">PROMOTIONAL</button><button class="filter-button" type="button" data-filter="brand">BRAND VISUALS</button><button class="filter-button" type="button" data-filter="social">SOCIAL</button><button class="filter-button" type="button" data-filter="experimental">EXPERIMENTAL</button></div>
+      <div class="motion-filters" role="group" aria-label="Filter motion work"><button class="filter-button active" type="button" data-filter="all">ALL WORK <span>03</span></button><button class="filter-button" type="button" data-filter="motion">MOTION GRAPHICS</button><button class="filter-button" type="button" data-filter="logo">LOGO ANIMATION</button><button class="filter-button" type="button" data-filter="experimental">EXPERIMENTAL</button></div>
       <div class="motion-gallery">
-        <?php $reels = [['motion', '01', 'MOTION GRAPHICS', 'Add a real motion piece', 'motion-reel'], ['logo', '02', 'LOGO ANIMATION', 'Add an identity in motion', 'logo-reel'], ['promo', '03', 'PROMOTIONAL VIDEO', 'Add a promotional film', 'promo-reel']];
-        foreach ($reels as $reel): ?>
-          <button class="reel-card reveal" type="button" data-category="<?= e($reel[0]) ?>" data-title="<?= e($reel[3]) ?>" data-mp4="" data-webm="" data-poster="" aria-label="Open <?= e($reel[2]) ?> preview"><span class="reel-topline"><span><?= e($reel[1]) ?> &nbsp; / &nbsp; <?= e($reel[2]) ?></span><span>PREVIEW SOON ↗</span></span><span class="reel-stage <?= e($reel[4]) ?>"><span class="reel-surface"></span><span class="reel-sigil">LH<span>✳</span></span><span class="reel-stamp">VISUAL<br>STUDY<br><i>2026</i></span><span class="reel-play" aria-hidden="true">▶</span><span class="reel-index">NO MEDIA<br>ADDED YET</span></span><span class="reel-caption"><strong><?= e($reel[3]) ?></strong><span>ADD MP4 / WEBM</span></span></button>
+
+        <?php
+        $reels = [
+          [
+            'motion',
+            '01',
+            'MOTION GRAPHICS',
+            'Motion Graphics',
+            'motion-reel',
+            'assets/videos/motion-graphics/lukman_01_motion_graphics.mp4'
+          ],
+          [
+            'logo',
+            '02',
+            'LOGO ANIMATION',
+            'Logo Animation',
+            'logo-reel',
+            'assets/videos/motion-graphics/lukman_02_logo_animation.mp4'
+          ],
+          [
+            'experimental',
+            '03',
+            'CREATIVE EXPERIMENTS',
+            'Creative Experiments',
+            'promo-reel',
+            'assets/videos/motion-graphics/lukman_03_creative_experiments.mp4'
+          ]
+        ];
+
+        foreach ($reels as $reel):
+        ?>
+
+          <article class="reel-card reveal"
+            data-category="<?= e($reel[0]) ?>"
+            data-title="<?= e($reel[3]) ?>"
+            data-mp4="<?= e($reel[5]) ?>">
+
+            <div class="reel-topline">
+              <span><?= e($reel[1]) ?> / <?= e($reel[2]) ?></span>
+              <span>PERSONAL WORK ↗</span>
+            </div>
+
+            <div class="reel-stage <?= e($reel[4]) ?>">
+
+              <video
+                class="reel-video"
+                src="<?= e($reel[5]) ?>"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="<?= e($reel[3]) ?>">
+              </video>
+
+            </div>
+
+            <div class="reel-caption">
+              <strong><?= e($reel[3]) ?></strong>
+              <span>MOTION STUDY · 2026</span>
+            </div>
+
+          </article>
+
         <?php endforeach; ?>
+
       </div>
       <p class="filter-empty" hidden>No reel in this category yet. Add a real preview to bring this section to life.</p>
     </div>
@@ -151,18 +307,22 @@ require __DIR__ . '/includes/header.php';
         <p>A growing practice shaped by making, learning, and keeping an open mind.</p>
       </div>
       <div class="background-list reveal">
-        <article><span>01 / EDUCATION</span>
-          <h3>Details to be added</h3>
-          <p>Add your education or training information here.</p><span class="background-state">EDITABLE ENTRY</span>
+        <article>
+          <span>01 / EDUCATION</span> <br>
+          <h3>B.S.S. Honours in Economics</h3>
+          <!-- <p>National University, Bangladesh</p> -->
+          <span class="background-state">UNDERGRADUATE STUDIES</span>
         </article>
-        <article><span>02 / EXPERIENCE</span>
-          <h3>Details to be added</h3>
-          <p>Add real work, freelance, or personal project experience here.</p><span class="background-state">EDITABLE ENTRY</span>
+        <article>
+          <span>02 / DEVELOPMENT</span>
+          <br>
+          <h3>Web Developer</h3>
+          <p>PHP · MySQL · JavaScript · Laravel · React</p>
         </article>
-        <article><span>03 / LEARNING</span>
+        <!-- <article><span>03 / LEARNING</span> <br>
           <h3>Always learning</h3>
           <p>Add a course, tool, or area of study only when you’re ready to share it.</p><span class="background-state">EDITABLE ENTRY</span>
-        </article>
+        </article> -->
       </div>
     </div>
   </section>
@@ -176,7 +336,7 @@ require __DIR__ . '/includes/header.php';
           <h2>Have something<br>interesting<br>in <span>mind?</span></h2>
           <p>Let's turn an idea into something worth experiencing.</p>
           <div class="contact-location"><i></i> SYLHET, BANGLADESH</div>
-          <div class="contact-social"><span>LINKEDIN — ADD PROFILE</span><span>GITHUB — ADD PROFILE</span><span>SOCIAL — ADD PROFILE</span></div>
+          <div class="contact-social"><a href="https://www.linkedin.com/in/lukman-hussen-434b87455/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href="https://github.com/lukmanhussenone-web" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="https://www.facebook.com/profile.php?id=61551486815876" target="_blank" rel="noopener noreferrer">FACEBOOK ↗</a></div>
         </div>
         <form class="contact-form reveal" method="post" action="#contact"><input type="hidden" name="form_action" value="contact"><input type="hidden" name="csrf_token" value="<?= e((string)$_SESSION['csrf_token']) ?>">
           <div class="hp-field" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
