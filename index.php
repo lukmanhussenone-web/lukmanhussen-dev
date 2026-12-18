@@ -63,8 +63,8 @@ require __DIR__ . '/includes/header.php';
     <div class="hero-meta"><span class="availability-badge"><i class="availability-dot"></i> OPEN TO PROJECT ENQUIRIES</span></div>
     <div class="hero-layout">
       <div class="hero-type reveal">
-        <h1 id="hero-title"><span class="hero-white"> Hi I'm Lukman,</span><span class="hero-blue">Creative Developer</span><span class="hero-purple">&amp; Digital Designer.</span></h1>
-        <p class="hero-statement">I design, develop and bring thoughtful digital experiences to life through code, creativity, and motion.</p>
+        <h1 id="hero-title"><span class="hero-white">Hi, I'm Lukman,</span> <span class="hero-blue">PHP &amp; Laravel</span> <span class="hero-purple">Web Application Developer.</span></h1>
+        <p class="hero-statement">I build responsive business websites, custom management systems, admin dashboards, and database-driven applications for small businesses.</p>
         <div class="hero-links"><a class="pill-link pill-primary magnetic" href="#work">Explore selected work <span>↘</span></a><a class="pill-link pill-outline magnetic" href="#contact">Get in touch <span>↗</span></a></div>
       </div>
     </div>
@@ -77,16 +77,20 @@ require __DIR__ . '/includes/header.php';
       <div class="about-photo-stage reveal">
         <div class="photo-backplate" aria-hidden="true"></div>
         <div class="photo-frame">
-          <div class="photo-placeholder" role="img" aria-label="Profile photo placeholder. Add your portrait at assets/images/profile.jpg."><span>LA</span><i></i></div><img class="profile-photo" data-parallax-layer src="assets/images/profile.jpg" alt="Portrait of Lukman Hussen" loading="lazy" decoding="async">
-        </div><span class="photo-index">FIG. 01 &nbsp; / &nbsp; LUKMAN HUSSEN</span>
+          <div class="photo-placeholder" aria-hidden="true"><span>LH</span><i></i></div>
+          <picture>
+            <source type="image/webp" srcset="assets/images/profile-480.webp 480w, assets/images/profile-800.webp 800w, assets/images/profile-1200.webp 1200w" sizes="(max-width: 780px) 80vw, 400px">
+            <img class="profile-photo" data-parallax-layer src="assets/images/profile.jpg" alt="Portrait of Lukman Hussen" loading="lazy" decoding="async">
+          </picture>
+        </div><span class="photo-index">FIG. &nbsp; / &nbsp; Md Lukman</span>
         <div class="photo-note"><span>SYLHET</span><span>BANGLADESH</span><i>↗</i></div>
       </div>
       <div class="about-copy reveal">
-        <p class="about-eyebrow">A CREATIVE PRACTICE, ROOTED IN CURIOSITY</p>
-        <h2 class="about-display">Designing<br>with <span class="outline-type">feeling.</span></h2>
-        <p class="about-lead">I'm Lukman Hussen, a creative developer interested in the intersection of technology, design, and motion.</p>
-        <p>I build digital experiences that combine functionality with visual storytelling. I enjoy finding the point where an interface feels intuitive, a visual has a distinct voice, and the small details work together as one idea.</p>
-        <p>My practice moves between web development, graphic design, and motion. I bring technical structure and visual thinking together to create digital work that feels considered, useful, and alive.</p><span class="about-coordinates">CREATIVE DEVELOPER &nbsp; · &nbsp; SYLHET, BANGLADESH</span>
+        <p class="about-eyebrow">WEB APPLICATION DEVELOPMENT</p>
+        <h2 class="about-display">Building<br>for <span class="outline-type">business.</span></h2>
+        <p class="about-lead">I'm Lukman Hussen, a PHP &amp; Laravel Web Application Developer.</p>
+        <p>I build responsive business websites and custom management systems for small businesses, with a focus on clear interfaces and practical workflows.</p>
+        <p>My work includes admin dashboards and database-driven applications built with PHP, Laravel, and MySQL.</p><span class="about-coordinates">WEB APPLICATION DEVELOPER &nbsp; · &nbsp; SYLHET, BANGLADESH</span>
       </div>
     </div>
   </section>
@@ -95,16 +99,18 @@ require __DIR__ . '/includes/header.php';
     <div class="section-wrap">
       <div class="section-marker reveal"><span>02</span><span>SELECTED WORK / AN OPEN INDEX</span><span class="marker-count">03 / PROJECTS</span></div>
       <div class="work-heading reveal">
-        <h2>Worked <span></span> on<span class="lime-dot"></span></span></h2>
-        <p>A collection of digital experiences shaped by development, design, and creative thinking.</p>
+        <h2>Worked on<span class="lime-dot"></span></h2>
+        <p>Selected web projects, from management platforms to a personal portfolio.</p>
       </div>
       <div class="exhibition">
 
         <!-- PROJECT 01: ON THE WAY -->
         <article class="exhibit exhibit-feature reveal">
           <div class="exhibit-art exhibit-art-one project-thumbnail">
-            <img src="assets/images/projects/on-the-way.png" alt="ON THE WAY academic platform project screenshot" loading="lazy" decoding="async">
-            <span class="project-thumbnail-arrow" aria-hidden="true">↗</span>
+            <picture>
+              <source type="image/webp" srcset="assets/images/projects/on-the-way-480.webp 480w, assets/images/projects/on-the-way-800.webp 800w, assets/images/projects/on-the-way-1200.webp 1200w" sizes="(max-width: 780px) 90vw, (max-width: 1050px) 45vw, 400px">
+              <img src="assets/images/projects/on-the-way.png" alt="ON THE WAY academic platform project screenshot" loading="lazy" decoding="async">
+            </picture>
           </div>
 
           <div class="exhibit-info">
@@ -127,7 +133,7 @@ require __DIR__ . '/includes/header.php';
 
             <div class="exhibit-actions">
               <span>IN DEVELOPMENT</span>
-              <span>PERSONAL PROJECT ↗</span>
+              <span>PERSONAL PROJECT</span>
             </div>
           </div>
         </article>
@@ -135,8 +141,10 @@ require __DIR__ . '/includes/header.php';
         <!-- PROJECT 02: GADGETX -->
         <article class="exhibit exhibit-secondary reveal">
           <div class="exhibit-art exhibit-art-two project-thumbnail">
-            <img src="assets/images/projects/gadgetx.png" alt="GadgetX technology store and repair project screenshot" loading="lazy" decoding="async">
-            <span class="project-thumbnail-arrow" aria-hidden="true">↗</span>
+            <picture>
+              <source type="image/webp" srcset="assets/images/projects/gadgetx-480.webp 480w, assets/images/projects/gadgetx-800.webp 800w, assets/images/projects/gadgetx-1200.webp 1200w" sizes="(max-width: 780px) 90vw, (max-width: 1050px) 45vw, 400px">
+              <img src="assets/images/projects/gadgetx.png" alt="GadgetX technology store and repair project screenshot" loading="lazy" decoding="async">
+            </picture>
           </div>
 
           <div class="exhibit-info">
@@ -159,7 +167,7 @@ require __DIR__ . '/includes/header.php';
 
             <div class="exhibit-actions">
               <span>IN DEVELOPMENT</span>
-              <span>PERSONAL PROJECT ↗</span>
+              <span>PERSONAL PROJECT</span>
             </div>
           </div>
         </article>
@@ -167,19 +175,22 @@ require __DIR__ . '/includes/header.php';
         <!-- PROJECT 03: PERSONAL PORTFOLIO -->
         <article class="exhibit exhibit-feature reveal">
           <div class="exhibit-art exhibit-art-one project-thumbnail">
-            <img src="assets/images/projects/personal-portfolio.png" alt="Personal Portfolio website project screenshot" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/webp" srcset="assets/images/projects/personal-portfolio-480.webp 480w, assets/images/projects/personal-portfolio-800.webp 800w, assets/images/projects/personal-portfolio-1200.webp 1200w" sizes="(max-width: 780px) 90vw, (max-width: 1050px) 45vw, 400px">
+              <img src="assets/images/projects/personal-portfolio.png" alt="Personal Portfolio website project screenshot" loading="lazy" decoding="async">
+            </picture>
             <span class="project-thumbnail-arrow" aria-hidden="true">↗</span>
           </div>
 
           <div class="exhibit-info">
             <div class="exhibit-title">
-              <span>03 / CREATIVE DEVELOPMENT</span>
+              <span>03 / WEB DEVELOPMENT</span>
               <span>LIVE PROJECT</span>
             </div>
 
             <h3>Personal Portfolio<span class="lime-dot">.</span></h3>
 
-            <p>A personal portfolio showcasing my work across web development, graphic design, and creative digital experiences.</p>
+            <p>A personal portfolio showcasing my web development projects and digital work.</p>
 
             <div class="exhibit-tags">
               <span>HTML</span>
@@ -205,9 +216,10 @@ require __DIR__ . '/includes/header.php';
       <div class="section-marker reveal"><span>03</span><span>THE MOTION PICTURE</span><span class="marker-count">03 / STUDIES</span></div>
       <div class="motion-intro reveal">
         <h2>Let the idea<br><span>move.</span></h2>
-        <p>A moving image studio for animation, identity, and visual experiments.<br>Previews can be connected as your work is ready to share.</p>
+        <p>A moving image studio for animation, identity, and visual experiments.<br>Three looping motion studies.</p>
       </div>
       <div class="motion-filters" role="group" aria-label="Filter motion work"><button class="filter-button active" type="button" data-filter="all">ALL WORK <span>03</span></button><button class="filter-button" type="button" data-filter="motion">MOTION GRAPHICS</button><button class="filter-button" type="button" data-filter="logo">LOGO ANIMATION</button><button class="filter-button" type="button" data-filter="experimental">EXPERIMENTAL</button></div>
+      <button class="motion-preference" type="button" aria-pressed="false">Reduce motion</button>
       <div class="motion-gallery">
 
         <?php
@@ -242,25 +254,24 @@ require __DIR__ . '/includes/header.php';
         ?>
 
           <article class="reel-card reveal"
-            data-category="<?= e($reel[0]) ?>"
-            data-title="<?= e($reel[3]) ?>"
-            data-mp4="<?= e($reel[5]) ?>">
+            data-category="<?= e($reel[0]) ?>">
 
             <div class="reel-topline">
               <span><?= e($reel[1]) ?> / <?= e($reel[2]) ?></span>
-              <span>PERSONAL WORK ↗</span>
+              <span>PERSONAL WORK</span>
             </div>
 
             <div class="reel-stage <?= e($reel[4]) ?>">
-
+              <img class="reel-poster" src="assets/videos/motion-graphics/lukman_<?= e($reel[1]) ?>_poster.jpg" alt="" loading="lazy" decoding="async" width="960" height="540">
               <video
                 class="reel-video"
-                src="<?= e($reel[5]) ?>"
+                data-src="<?= e($reel[0] === 'experimental' ? str_replace('.mp4', '-optimized.mp4', $reel[5]) : $reel[5]) ?>"
+                data-mobile-src="<?= e(str_replace('.mp4', '-720p.mp4', $reel[5])) ?>"
                 muted
                 loop
                 playsinline
                 preload="none"
-                aria-label="<?= e($reel[3]) ?>">
+                aria-hidden="true" tabindex="-1">
               </video>
 
             </div>
@@ -282,19 +293,19 @@ require __DIR__ . '/includes/header.php';
   <section class="capabilities-section section-wrap" id="capabilities">
     <div class="section-marker reveal"><span>04</span><span>CAPABILITIES / TOOLS & THINKING</span></div>
     <div class="capabilities-heading reveal">
-      <h2>Good with<br><span>both sides.</span></h2>
-      <p>From a responsive interface to a visual idea in motion, I bring practical development and creative thinking into the same process.</p>
+      <h2>Tools &amp;<br><span>capabilities.</span></h2>
+      <p>I use web technologies to build responsive interfaces and database-driven applications for small businesses.</p>
     </div>
     <div class="capabilities-grid">
       <div class="capability-column reveal">
         <div class="capability-label"><span>01 / DEVELOPMENT</span><span>BUILD</span></div>
-        <p>Structure that works.<br>Details that feel right.</p>
-        <div class="capability-list"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>Responsive Web Design</span><span>Database Management</span><span>Frontend & Backend</span></div>
+        <p>Main technology stack.</p>
+        <div class="capability-list"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>Laravel</span></div>
       </div>
       <div class="capability-column creative-capability reveal">
-        <div class="capability-label"><span>02 / CREATIVE</span><span>EXPRESS</span></div>
-        <p>Shape the feeling.<br>Tell it in motion.</p>
-        <div class="capability-list"><span>Motion Graphics</span><span>Graphic Design</span><span>Visual Storytelling</span><span>Creative Content Design</span><span>Digital Design</span></div>
+        <div class="capability-label"><span>02 / APPLICATIONS</span><span>BUILD</span></div>
+        <p>Business web development.</p>
+        <div class="capability-list"><span>Responsive Websites</span><span>Management Systems</span><span>Admin Dashboards</span><span>Database-driven Applications</span></div>
       </div>
     </div>
   </section>
@@ -317,7 +328,7 @@ require __DIR__ . '/includes/header.php';
           <span>02 / DEVELOPMENT</span>
           <br>
           <h3>Web Developer</h3>
-          <p>PHP · MySQL · JavaScript · Laravel · React</p>
+          <p>HTML · CSS · JavaScript · PHP · MySQL · Laravel</p>
         </article>
         <!-- <article><span>03 / LEARNING</span> <br>
           <h3>Always learning</h3>
@@ -347,10 +358,4 @@ require __DIR__ . '/includes/header.php';
     </div>
   </section>
 </main>
-<div class="video-modal" id="video-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Motion preview"><button class="modal-close" type="button" aria-label="Close preview">×</button>
-  <div class="modal-inner"><video controls playsinline preload="metadata"></video>
-    <p class="modal-placeholder" hidden></p>
-    <div class="modal-tools"><span class="modal-title"></span><button type="button" class="fullscreen-button">FULL SCREEN ↗</button></div>
-  </div>
-</div>
 <?php require __DIR__ . '/includes/footer.php'; ?>
