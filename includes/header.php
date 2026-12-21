@@ -47,7 +47,7 @@
     <meta name="twitter:image" content="https://lukmanweb.great-site.net/assets/portfolio/social-preview.png">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="assets/images/lukman-mark.svg">
+  <link rel="icon" type="image/png" href="assets/images/lukman-favicon.png">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
