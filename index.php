@@ -72,7 +72,7 @@ require __DIR__ . '/includes/header.php';
   </section>
 
   <section class="about-section section-wrap" id="about">
-    <div class="section-marker reveal"><span>01</span><span>THE PERSON BEHIND THE PIXELS</span></div>
+    <div class="section-marker reveal"><span>01</span><span>ABOUT / DEVELOPER</span></div>
     <div class="about-layout">
       <div class="about-photo-stage reveal">
         <div class="photo-backplate" aria-hidden="true"></div>
@@ -179,7 +179,6 @@ require __DIR__ . '/includes/header.php';
               <source type="image/webp" srcset="assets/images/projects/personal-portfolio-480.webp 480w, assets/images/projects/personal-portfolio-800.webp 800w, assets/images/projects/personal-portfolio-1200.webp 1200w" sizes="(max-width: 780px) 90vw, (max-width: 1050px) 45vw, 400px">
               <img src="assets/images/projects/personal-portfolio.png" alt="Personal Portfolio website project screenshot" loading="lazy" decoding="async">
             </picture>
-            <span class="project-thumbnail-arrow" aria-hidden="true">↗</span>
           </div>
 
           <div class="exhibit-info">
@@ -207,91 +206,12 @@ require __DIR__ . '/includes/header.php';
         </article>
 
       </div>
-      <p class="exhibition-note"><span>↗</span> Each project is an invitation to look closer. Real work only; no invented clients, results, or credits.</p>
-    </div>
-  </section>
-
-  <section class="motion-section" id="motion">
-    <div class="section-wrap">
-      <div class="section-marker reveal"><span>03</span><span>THE MOTION PICTURE</span><span class="marker-count">03 / STUDIES</span></div>
-      <div class="motion-intro reveal">
-        <h2>Let the idea<br><span>move.</span></h2>
-        <p>A moving image studio for animation, identity, and visual experiments.<br>Three looping motion studies.</p>
-      </div>
-      <div class="motion-filters" role="group" aria-label="Filter motion work"><button class="filter-button active" type="button" data-filter="all">ALL WORK <span>03</span></button><button class="filter-button" type="button" data-filter="motion">MOTION GRAPHICS</button><button class="filter-button" type="button" data-filter="logo">LOGO ANIMATION</button><button class="filter-button" type="button" data-filter="experimental">EXPERIMENTAL</button></div>
-      <button class="motion-preference" type="button" aria-pressed="false">Reduce motion</button>
-      <div class="motion-gallery">
-
-        <?php
-        $reels = [
-          [
-            'motion',
-            '01',
-            'MOTION GRAPHICS',
-            'Motion Graphics',
-            'motion-reel',
-            'assets/videos/motion-graphics/lukman_01_motion_graphics.mp4'
-          ],
-          [
-            'logo',
-            '02',
-            'LOGO ANIMATION',
-            'Logo Animation',
-            'logo-reel',
-            'assets/videos/motion-graphics/lukman_02_logo_animation.mp4'
-          ],
-          [
-            'experimental',
-            '03',
-            'CREATIVE EXPERIMENTS',
-            'Creative Experiments',
-            'promo-reel',
-            'assets/videos/motion-graphics/lukman_03_creative_experiments.mp4'
-          ]
-        ];
-
-        foreach ($reels as $reel):
-        ?>
-
-          <article class="reel-card reveal"
-            data-category="<?= e($reel[0]) ?>">
-
-            <div class="reel-topline">
-              <span><?= e($reel[1]) ?> / <?= e($reel[2]) ?></span>
-              <span>PERSONAL WORK</span>
-            </div>
-
-            <div class="reel-stage <?= e($reel[4]) ?>">
-              <img class="reel-poster" src="assets/videos/motion-graphics/lukman_<?= e($reel[1]) ?>_poster.jpg" alt="" loading="lazy" decoding="async" width="960" height="540">
-              <video
-                class="reel-video"
-                data-src="<?= e($reel[0] === 'experimental' ? str_replace('.mp4', '-optimized.mp4', $reel[5]) : $reel[5]) ?>"
-                data-mobile-src="<?= e(str_replace('.mp4', '-720p.mp4', $reel[5])) ?>"
-                muted
-                loop
-                playsinline
-                preload="none"
-                aria-hidden="true" tabindex="-1">
-              </video>
-
-            </div>
-
-            <div class="reel-caption">
-              <strong><?= e($reel[3]) ?></strong>
-              <span>MOTION STUDY · 2026</span>
-            </div>
-
-          </article>
-
-        <?php endforeach; ?>
-
-      </div>
-      <p class="filter-empty" hidden>No reel in this category yet. Add a real preview to bring this section to life.</p>
+      <p class="exhibition-note"><span>↗</span> Selected personal projects and current development work.</p>
     </div>
   </section>
 
   <section class="capabilities-section section-wrap" id="capabilities">
-    <div class="section-marker reveal"><span>04</span><span>CAPABILITIES / TOOLS & THINKING</span></div>
+    <div class="section-marker reveal"><span>03</span><span>CAPABILITIES / TOOLS & THINKING</span></div>
     <div class="capabilities-heading reveal">
       <h2>Tools &amp;<br><span>capabilities.</span></h2>
       <p>I use web technologies to build responsive interfaces and database-driven applications for small businesses.</p>
@@ -310,12 +230,12 @@ require __DIR__ . '/includes/header.php';
     </div>
   </section>
 
-  <section class="background-section">
+  <section class="background-section" id="background">
     <div class="section-wrap background-layout">
-      <div class="section-marker reveal"><span>05</span><span>BACKGROUND / STILL IN MOTION</span></div>
+      <div class="section-marker reveal"><span>04</span><span>BACKGROUND / EDUCATION</span></div>
       <div class="background-heading reveal">
         <h2>Curious by<br><span>nature.</span></h2>
-        <p>A growing practice shaped by making, learning, and keeping an open mind.</p>
+        <p>My education and development background.</p>
       </div>
       <div class="background-list reveal">
         <article>
@@ -340,10 +260,10 @@ require __DIR__ . '/includes/header.php';
 
   <section class="contact-section" id="contact">
     <div class="section-wrap">
-      <div class="section-marker reveal"><span>06</span><span>CONTACT / START A CONVERSATION</span></div>
+      <div class="section-marker reveal"><span>05</span><span>CONTACT / START A CONVERSATION</span></div>
       <div class="contact-layout">
         <div class="contact-copy reveal">
-          <p class="contact-eyebrow">YOUR IDEA, THE NEXT FRAME</p>
+          <p class="contact-eyebrow">PROJECT ENQUIRIES</p>
           <h2>Have something<br>interesting<br>in <span>mind?</span></h2>
           <p>Let's turn an idea into something worth experiencing.</p>
           <div class="contact-location"><i></i> SYLHET, BANGLADESH</div>

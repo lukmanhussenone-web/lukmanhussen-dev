@@ -81,12 +81,6 @@ button {
   flex-shrink: 0;
   gap: 9px;
 }
-.brand-mark {
-  display: block;
-  width: 52px;
-  height: 26px;
-  object-fit: contain;
-}
 .brand-name {
   font-size: 14px;
   font-weight: 800;
@@ -469,7 +463,6 @@ html:not(.js) .motion-preference { display: none; }
   padding: 65px 0 53px;
 }
 .work-heading h2,
-.motion-intro h2,
 .capabilities-heading h2,
 .background-heading h2 {
   font-size: clamp(65px, 9vw, 116px);
@@ -479,7 +472,6 @@ html:not(.js) .motion-preference { display: none; }
   margin: 0;
 }
 .work-heading h2 span,
-.motion-intro h2 span,
 .capabilities-heading h2 span,
 .background-heading h2 span {
   color: #858995;
@@ -792,227 +784,6 @@ html:not(.js) .motion-preference { display: none; }
   color: var(--lime);
   margin-right: 8px;
 }
-.motion-section {
-  padding: 120px 0 130px;
-  background: #1a1c23;
-  border-bottom: 1px solid #383b45;
-}
-.motion-intro {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  padding: 62px 0 37px;
-}
-.motion-intro > p {
-  font-size: 10px;
-  line-height: 1.9;
-  color: #a6a9b3;
-  margin: 0 0 4px;
-}
-.motion-filters {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-  border-top: 1px solid #393c46;
-  border-bottom: 1px solid #393c46;
-  padding: 12px 0;
-  margin-bottom: 25px;
-}
-.filter-button {
-  border: 1px solid transparent;
-  background: none;
-  color: #969aa5;
-  padding: 7px 10px;
-  font: 7px var(--mono);
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition:
-    background 0.2s,
-    color 0.2s,
-    border 0.2s;
-}
-.filter-button span {
-  color: #676b76;
-  margin-left: 7px;
-}
-.filter-button:hover,
-.filter-button.active {
-  border-color: #777c89;
-  color: #f5f5f5;
-  background: #ffffff08;
-}
-.filter-button.active span {
-  color: var(--lime);
-}
-.motion-gallery {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 23px;
-}
-.reel-card {
-  display: block;
-  width: 100%;
-  padding: 0;
-  text-align: left;
-  border: 0;
-  background: none;
-}
-.reel-card[hidden] {
-  display: none;
-}
-.reel-card:first-child {
-  grid-row: span 2;
-}
-.reel-topline {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 0 1px 10px;
-  color: #a9acb6;
-  font: 7px var(--mono);
-  letter-spacing: 0.09em;
-}
-.reel-topline span:last-child {
-  color: #7d818c;
-}
-.reel-stage {
-  height: 230px;
-  display: block;
-  position: relative;
-  overflow: hidden;
-  border: 1px solid #50535d;
-  background: #30333d;
-  transition: border-color 0.3s;
-}
-.reel-stage .reel-video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: cover;
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.reel-card:first-child .reel-stage {
-  height: 510px;
-}
-.reel-card:hover .reel-stage {
-  border-color: #a3a7b4;
-}
-.motion-reel {
-  background: radial-gradient(
-    ellipse at 56% 47%,
-    #586881,
-    #3e4656 39%,
-    #2d313b 77%
-  );
-}
-.logo-reel {
-  background: radial-gradient(
-    ellipse at 50% 48%,
-    #675b76,
-    #454050 40%,
-    #302f39 78%
-  );
-}
-.experimental-reel{
-  background: radial-gradient(
-    ellipse at 50% 50%,
-    #686547,
-    #494a3d 42%,
-    #30332f 79%
-  );
-}
-.reel-surface {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(#fff1 1px, transparent 1px),
-    linear-gradient(90deg, #fff1 1px, transparent 1px);
-  background-size: 37px 37px;
-  mask-image: radial-gradient(ellipse, #000 5%, transparent 82%);
-  opacity: 0.5;
-}
-.reel-sigil {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 127px;
-  height: 127px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #e3e7ff9c;
-  border-radius: 41% 59% 55% 45%;
-  font-size: 35px;
-  font-weight: 800;
-  letter-spacing: -0.12em;
-  color: #f0f2ff;
-  box-shadow:
-    inset 0 0 48px #e1e8ff20,
-    0 0 40px #a8c1ff2b;
-  transition: transform 0.5s;
-}
-.reel-card:first-child .reel-sigil {
-  width: 200px;
-  height: 200px;
-  font-size: 56px;
-}
-.reel-sigil span {
-  position: absolute;
-  right: -9px;
-  top: 1px;
-  font-size: 21px;
-  color: var(--lime);
-}
-.reel-card:hover .reel-sigil {
-  transform: translate(-50%, -50%) rotate(9deg) scale(1.04);
-}
-.reel-stamp {
-  position: absolute;
-  left: 18px;
-  bottom: 17px;
-  color: #e9eaf0;
-  font: 7px/1.55 var(--mono);
-  letter-spacing: 0.12em;
-}
-.reel-stamp i {
-  font-style: normal;
-  color: var(--lime);
-}
-.reel-index {
-  position: absolute;
-  right: 17px;
-  top: 16px;
-  text-align: right;
-  color: #d7d9e1;
-  font: 7px/1.6 var(--mono);
-  letter-spacing: 0.1em;
-}
-.reel-caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 11px 0;
-  border-bottom: 1px solid #41444e;
-  color: #f1f1f3;
-}
-.reel-caption strong {
-  font-size: 10px;
-  font-weight: 600;
-}
-.reel-caption > span {
-  font: 7px var(--mono);
-  color: #999da8;
-}
-.filter-empty {
-  padding: 35px 15px;
-  border: 1px solid #3e414c;
-  color: #c3c5cd;
-  font-size: 11px;
-}
 .capabilities-section {
   padding-top: 128px;
   padding-bottom: 140px;
@@ -1313,9 +1084,6 @@ html:not(.js) .motion-preference { display: none; }
   font: 7px var(--mono);
   letter-spacing: 0.1em;
 }
-.cursor-dot {
-  display: none;
-}
 .site-header .nav-wrap {
   position: relative;
 }
@@ -1561,6 +1329,9 @@ html:not(.js) .motion-preference { display: none; }
   opacity: 0;
   transition: opacity 0.5s ease;
 }
+html:not(.js) .profile-photo {
+  opacity: 1;
+}
 .photo-index {
   position: absolute;
   top: 14px;
@@ -1632,6 +1403,34 @@ html:not(.js) .motion-preference { display: none; }
   color: #7297ff;
   font-size: 7px;
 }
-.cursor-dot {
-  background: #b69cff;
+
+/* Personal monogram */
+.brand-monogram {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #a6a9b3;
+  border-radius: 8px;
+  color: #f4f4f5;
+  font: 800 16px/1 var(--sans);
+  letter-spacing: -0.08em;
+}
+
+.brand:focus-visible,
+.primary-nav a:focus-visible,
+.pill-link:focus-visible,
+.back-top:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.footer-inner .motion-preference {
+  justify-self: start;
+  margin: 0;
+}
+
+@media (min-width: 781px) and (max-width: 1050px) {
+  .site-header .primary-nav { gap: 10px; }
+  .primary-nav > a { font-size: 12px; }
 }
