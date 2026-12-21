@@ -18,22 +18,19 @@
     <link rel="canonical" href="https://lukmanweb.great-site.net/">
 
     <!-- Open Graph: WhatsApp, Facebook, Messenger, LinkedIn -->
-    <meta property="og:title" content="Lukman Hussen | PHP &amp; Laravel Web Application Developer">
-
+    <meta property="og:type" content="website">
     <meta property="og:site_name" content="Lukman Hussen">
+
+    <meta property="og:title" content="Lukman Hussen | PHP &amp; Laravel Web Application Developer">
 
     <meta property="og:description" content="Explore the portfolio of Lukman Hussen, PHP &amp; Laravel Web Application Developer specializing in responsive websites, custom management systems and web applications.">
 
-    <meta property="og:type" content="website">
-
     <meta property="og:url" content="https://lukmanweb.great-site.net/">
 
-    <meta property="og:image" content="https://lukmanweb.great-site.net/assets/portfolio/social-preview.png">
-
-    <meta property="og:image:width" content="1733">
-    <meta property="og:image:height" content="907">
-
-    <meta property="og:image:alt" content="Lukman Hussen, PHP and Laravel Web Application Developer">
+    <meta property="og:image" content="https://lukmanweb.great-site.net/assets/images/social-preview.png">
+    <meta property="og:image:secure_url" content="https://lukmanweb.great-site.net/assets/images/social-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Lukman Hussen | PHP and Laravel Web Application Developer">
 
     <meta property="og:locale" content="en_US">
 
@@ -44,10 +41,12 @@
 
     <meta name="twitter:description" content="Building responsive business websites, custom management systems and database-driven applications.">
 
-    <meta name="twitter:image" content="https://lukmanweb.great-site.net/assets/portfolio/social-preview.png">
+    <meta name="twitter:image" content="https://lukmanweb.great-site.net/assets/images/social-preview.png">
 
     <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/images/lukman-favicon.png">
+    <link rel="icon" type="image/png" href="/assets/images/lukman-favicon.png">
+
+    <link rel="icon" type="image/svg+xml" href="/assets/images/lukman-mark.svg">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,10 +54,11 @@
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!-- Stylesheets -->
-<link rel="stylesheet" href="assets/css/style.css?v=20261221-2">
-<link rel="stylesheet" href="assets/css/animations.css?v=20261221-1">
-<link rel="stylesheet" href="assets/css/responsive.css?v=20261221-1">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="assets/css/style.css?v=20261221-3">
+    <link rel="stylesheet" href="assets/css/animations.css?v=20261221-1">
+    <link rel="stylesheet" href="assets/css/responsive.css?v=20261221-1">
+
 </head>
 
 <body>
