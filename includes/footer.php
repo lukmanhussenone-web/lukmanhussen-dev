@@ -1,7 +1,6 @@
 <footer class="site-footer">
     <div class="section-wrap footer-inner"><?php require __DIR__ . '/brand.php'; ?>
         <p>PHP &amp; Laravel web applications.<br>Made in Sylhet, Bangladesh.</p><a class="back-top" href="#home">BACK TO TOP ↑</a><small class="copyright">© <?= date('Y') ?> LUKMAN HUSSEN.</small>
-      <button class="motion-preference" type="button" aria-pressed="false">Reduce motion</button>
     </div>
 </footer>
 

@@ -79,21 +79,18 @@ button {
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  gap: 9px;
+  text-decoration: none;
 }
-.brand-name {
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  line-height: 1.4;
-}
-.brand-name small {
+
+.brand-logo {
   display: block;
-  color: var(--secondary);
-  font: 8px var(--mono);
-  letter-spacing: 0.08em;
-  margin-top: 4px;
+  width: 210px;
+  height: auto;
+  object-fit: contain;
 }
+
+
+
 .primary-nav {
   display: flex;
   align-items: center;
@@ -1404,17 +1401,20 @@ html:not(.js) .profile-photo {
   font-size: 7px;
 }
 
-/* Personal monogram */
 .brand-monogram {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid #a6a9b3;
-  border-radius: 8px;
-  color: #f4f4f5;
-  font: 800 16px/1 var(--sans);
-  letter-spacing: -0.08em;
+/* Personal logo */
+.brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  display: block;
+  width: 210px;
+  height: auto;
+  object-fit: contain;
+}
 }
 
 .brand:focus-visible,
