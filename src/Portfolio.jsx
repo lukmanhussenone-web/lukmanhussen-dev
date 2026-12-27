@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion, useScroll } from 'motion/react';
 
 const projects = [
   {
@@ -69,19 +69,34 @@ function SectionMarker({ number, children, count }) {
   );
 }
 
-function Reveal({ as = 'div', children, className, delay = 0 }) {
+function Reveal({ as = 'div', children, className, delay = 0, liftOnHover = false }) {
   const reduceMotion = useReducedMotion();
   const Component = motion[as];
   return (
     <Component
       className={className}
       initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.52, delay, ease: [0.22, 0.72, 0.2, 1] }}
+      transition={{ type: 'spring', stiffness: 78, damping: 21, delay }}
+      whileHover={liftOnHover && !reduceMotion ? { y: -4 } : undefined}
     >
       {children}
     </Component>
+  );
+}
+
+function MotionLink({ children, ...props }) {
+  const reduceMotion = useReducedMotion();
+  return (
+    <motion.a
+      {...props}
+      whileHover={reduceMotion ? undefined : { y: -2, scale: 1.015 }}
+      whileTap={reduceMotion ? undefined : { scale: 0.985 }}
+      transition={{ type: 'spring', stiffness: 320, damping: 23 }}
+    >
+      {children}
+    </motion.a>
   );
 }
 
@@ -91,14 +106,15 @@ function ProjectCard({ project, index }) {
   return (
     <motion.article
       className={`project-card${project.feature ? ' project-card-feature' : ''}`}
-      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.985 }}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.5, delay: index * 0.07, ease: [0.22, 0.72, 0.2, 1] }}
-      whileHover={reduceMotion ? undefined : { y: -4 }}
+      transition={{ type: 'spring', stiffness: 76, damping: 20, delay: index * 0.075 }}
+      whileHover={reduceMotion ? undefined : { y: -6, scale: 1.008 }}
+      whileTap={reduceMotion ? undefined : { scale: 0.995 }}
     >
       <div className="project-media">
-        <motion.picture whileHover={reduceMotion ? undefined : { scale: 1.025 }} transition={{ duration: 0.32, ease: 'easeOut' }}>
+        <motion.picture whileHover={reduceMotion ? undefined : { scale: 1.045 }} transition={{ type: 'spring', stiffness: 140, damping: 24 }}>
           <source type="image/webp" srcSet={project.imageSet} sizes={project.feature ? '(max-width: 640px) 90vw, (max-width: 1000px) 44vw, 620px' : '(max-width: 640px) 90vw, (max-width: 1000px) 44vw, 560px'} />
           <img src={project.image} alt={project.alt} width="1200" height="675" loading="lazy" decoding="async" />
         </motion.picture>
@@ -128,6 +144,7 @@ function ProjectCard({ project, index }) {
 }
 
 function ContactForm({ csrfToken, formStatus }) {
+  const reduceMotion = useReducedMotion();
   return (
     <form className="contact-form" method="post" action="#contact">
       <input type="hidden" name="form_action" value="contact" />
@@ -138,7 +155,7 @@ function ContactForm({ csrfToken, formStatus }) {
       <div className="form-row"><label htmlFor="contact-email">Email *</label><input id="contact-email" name="email" type="email" required maxLength="254" autoComplete="email" placeholder="you@example.com" /></div>
       <div className="form-row"><label htmlFor="contact-subject">Subject *</label><input id="contact-subject" name="subject" required maxLength="150" placeholder="A little context" /></div>
       <div className="form-row form-row-message"><label htmlFor="contact-message">Message *</label><textarea id="contact-message" name="message" required maxLength="5000" rows="4" placeholder="Tell me what you have in mind..." /></div>
-      <button className="button button-primary send-button" type="submit">Send your message <span aria-hidden="true">↗</span></button>
+      <motion.button className="button button-primary send-button" type="submit" whileHover={reduceMotion ? undefined : { y: -2, scale: 1.015 }} whileTap={reduceMotion ? undefined : { scale: 0.985 }} transition={{ type: 'spring', stiffness: 320, damping: 23 }}>Send your message <span aria-hidden="true">↗</span></motion.button>
       {formStatus && (
         <p className={`form-status ${formStatus === 'success' ? 'success' : 'error'}`} role="status" aria-live="polite">
           {formStatus === 'success' ? 'Thanks — your message has been received.' : formStatus === 'unconfigured' ? 'Message sending is not configured yet. Please use LinkedIn to get in touch.' : 'We couldn’t send that message. Please try again or contact me on LinkedIn.'}
@@ -152,6 +169,7 @@ function Portfolio({ csrfToken, formStatus, mailConfigured }) {
   const reduceMotion = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     const sections = ['home', ...navigation.map(item => item.section), 'contact']
@@ -179,10 +197,11 @@ function Portfolio({ csrfToken, formStatus, mailConfigured }) {
     };
   }, [menuOpen]);
 
-  const entrance = (delay = 0) => reduceMotion ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55, delay, ease: [0.22, 0.72, 0.2, 1] } };
+  const entrance = (delay = 0) => reduceMotion ? {} : { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { type: 'spring', stiffness: 84, damping: 20, delay } };
 
   return (
     <>
+      {!reduceMotion && <motion.div className="scroll-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />}
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="nav-wrap">
@@ -192,9 +211,12 @@ function Portfolio({ csrfToken, formStatus, mailConfigured }) {
           </button>
           <nav className={`primary-nav${menuOpen ? ' open' : ''}`} id="primary-nav" aria-label="Primary navigation">
             {navigation.map(item => (
-              <a key={item.section} href={item.href} className={activeSection === item.section ? 'active' : ''} aria-current={activeSection === item.section ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{item.label}</a>
+              <a key={item.section} href={item.href} className={activeSection === item.section ? 'active' : ''} aria-current={activeSection === item.section ? 'location' : undefined} onClick={() => setMenuOpen(false)}>
+                {item.label}
+                {activeSection === item.section && !reduceMotion && <motion.span className="nav-active-indicator" layoutId="nav-active-indicator" transition={{ type: 'spring', stiffness: 420, damping: 34 }} aria-hidden="true" />}
+              </a>
             ))}
-            <a href="#contact" className="nav-contact" onClick={() => setMenuOpen(false)}>Let’s talk <span aria-hidden="true">↗</span></a>
+            <MotionLink href="#contact" className="nav-contact" onClick={() => setMenuOpen(false)}>Let’s talk <span aria-hidden="true">↗</span></MotionLink>
           </nav>
         </div>
       </header>
@@ -209,8 +231,8 @@ function Portfolio({ csrfToken, formStatus, mailConfigured }) {
               <motion.h1 id="hero-title" {...entrance(0.1)}>I build <span>useful web experiences.</span></motion.h1>
               <motion.p className="hero-statement" {...entrance(0.16)}>PHP &amp; Laravel developer creating responsive websites and practical web applications for real-world workflows.</motion.p>
               <motion.div className="hero-links" {...entrance(0.22)}>
-                <a className="button button-primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
-                <a className="button button-quiet" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+                <MotionLink className="button button-primary" href="#work">Explore my work <span aria-hidden="true">↘</span></MotionLink>
+                <MotionLink className="button button-quiet" href="#contact">Let’s talk <span aria-hidden="true">↗</span></MotionLink>
               </motion.div>
               <Reveal className="hero-stack" delay={0.1}>
                 <span>PHP</span><span>Laravel</span><span>MySQL</span><span>JavaScript</span>
@@ -266,7 +288,7 @@ function Portfolio({ csrfToken, formStatus, mailConfigured }) {
               ['02', 'Management systems', 'Database-backed tools that organize information and support everyday workflows.'],
               ['03', 'Admin dashboards', 'Purposeful views for managing content, records and operational tasks.']
             ].map(([number, title, description], index) => (
-              <Reveal key={number} as="article" className="capability-card" delay={index * 0.06}>
+              <Reveal key={number} as="article" className="capability-card" delay={index * 0.06} liftOnHover>
                 <span className="capability-number">{number}</span><h3>{title}</h3><p>{description}</p>
               </Reveal>
             ))}
@@ -309,7 +331,7 @@ function Portfolio({ csrfToken, formStatus, mailConfigured }) {
               ) : (
                 <Reveal className="contact-form contact-form-note" delay={0.08}>
                   <p className="eyebrow">Direct contact</p><h3>Say hello on LinkedIn</h3><p>The website message form is being set up. LinkedIn is the best way to reach me for now.</p>
-                  <a className="button button-primary" href="https://www.linkedin.com/in/lukman-hussen-434b87455/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn <span aria-hidden="true">↗</span></a>
+                  <MotionLink className="button button-primary" href="https://www.linkedin.com/in/lukman-hussen-434b87455/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn <span aria-hidden="true">↗</span></MotionLink>
                 </Reveal>
               )}
             </div>
@@ -318,10 +340,10 @@ function Portfolio({ csrfToken, formStatus, mailConfigured }) {
       </main>
 
       <footer className="site-footer">
-        <div className="section-wrap footer-cta">
+        <Reveal className="section-wrap footer-cta">
           <div><p className="eyebrow">Have a project in mind?</p><h2>Let’s build something useful.</h2></div>
-          <a className="button button-primary" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
-        </div>
+          <MotionLink className="button button-primary" href="#contact">Start a conversation <span aria-hidden="true">↗</span></MotionLink>
+        </Reveal>
         <div className="section-wrap footer-inner">
           <Brand />
           <p className="footer-tagline">Thoughtful web experiences, built from Sylhet, Bangladesh.</p>

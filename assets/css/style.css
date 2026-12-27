@@ -43,6 +43,7 @@ img { display: block; max-width: 100%; }
 }
 .skip-link:focus { top: 12px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.scroll-progress { position: fixed; z-index: 80; top: 0; left: 0; width: 100%; height: 2px; transform-origin: 0 50%; background: var(--accent); box-shadow: 0 0 12px rgb(183 239 114 / 45%); pointer-events: none; }
 
 .site-header {
   position: sticky;
@@ -81,6 +82,7 @@ img { display: block; max-width: 100%; }
 .brand-copy small { color: var(--muted); font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .primary-nav { display: flex; align-items: center; gap: clamp(18px, 2.3vw, 32px); }
 .primary-nav > a {
+  position: relative;
   display: inline-flex;
   min-height: 44px;
   align-items: center;
@@ -89,6 +91,7 @@ img { display: block; max-width: 100%; }
   font-weight: 600;
   transition: color .2s ease;
 }
+.nav-active-indicator { position: absolute; right: 2px; bottom: 5px; left: 2px; height: 2px; border-radius: 2px; background: var(--accent); }
 .primary-nav > a:hover, .primary-nav > a.active { color: var(--text); }
 .primary-nav .nav-contact {
   gap: 10px;
@@ -303,7 +306,8 @@ img { display: block; max-width: 100%; }
 .capabilities-section { padding-top: clamp(96px, 12vw, 146px); padding-bottom: clamp(96px, 12vw, 146px); }
 .capabilities-heading { padding: 50px 0 34px; }
 .capability-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.capability-card { min-height: 200px; padding: 24px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+.capability-card { min-height: 200px; padding: 24px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); transition: border-color .25s ease, background-color .25s ease; }
+.capability-card:hover { border-color: #455866; background: #141f29; }
 .capability-number { color: var(--accent); font: 11px var(--mono); }
 .capability-card h3 { margin: 35px 0 9px; font-size: 17px; letter-spacing: -.03em; }
 .capability-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
@@ -378,4 +382,5 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .button:hover, .project-card:hover { transform: none !important; }
 }
