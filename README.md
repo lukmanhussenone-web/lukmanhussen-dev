@@ -105,3 +105,11 @@ I'm always interested in connecting with developers, learning new technologies, 
 **Thanks for visiting my GitHub profile!**
 
 </div>
+
+## Local development
+
+The portfolio interface uses React and Motion. PHP continues to handle the contact form.
+
+1. Install the front-end dependencies with `npm install`.
+2. Build the React bundle with `npm run build`.
+3. Serve this folder through XAMPP at `http://localhost/portfolio/`.
